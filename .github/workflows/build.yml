@@ -1,4 +1,3 @@
-
 name: Build HELLOMA CLIENT X
 
 on:
@@ -10,9 +9,8 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout source
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Set up Java 21
@@ -20,13 +18,21 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-          cache: gradle
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Check project files
+        run: |
+          ls -la
+          test -f build.gradle
+          cat build.gradle
+
       - name: Build mod
-        run: gradle build --no-daemon
+        run: gradle clean build --no-daemon --stacktrace
+
+      - name: Find JAR
+        run: find . -type f -name "*.jar"
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
