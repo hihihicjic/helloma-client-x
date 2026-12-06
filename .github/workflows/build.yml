@@ -22,22 +22,29 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Check project files
+      - name: Check files
         run: |
-          ls -la
-          test -f build.gradle
-          cat build.gradle
+          pwd
+          find . -maxdepth 5 -type f | sort
+          echo "Checking Gradle files..."
+          find . -name "build.gradle" -o -name "settings.gradle"
+
+      - name: Show Gradle tasks
+        run: gradle tasks --all --no-daemon
 
       - name: Build mod
         run: gradle clean build --no-daemon --stacktrace
 
       - name: Find JAR
-        run: find . -type f -name "*.jar"
+        run: |
+          echo "Searching for JAR files..."
+          find . -type f -name "*.jar" \
+            -not -path "*/.gradle/*"
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: HELLOMA-CLIENT-X-JAR
-          path: build/libs/*.jar
+          path: '**/build/libs/*.jar'
           if-no-files-found: error
           
