@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "helloma_client_x",
+  "version": "0.1.0",
+  "name": "HELLOMA CLIENT X",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.helloma.client.HellomaClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.17.0",
+    "minecraft": "1.21.8",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
